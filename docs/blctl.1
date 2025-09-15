@@ -1,0 +1,146 @@
+.\" Copyright (c) 2025 Vic B <vic@4ever.vip>
+.TH BLCTL 1
+.SH NAME
+blctl \- backlight control utility
+.SH SYNOPSIS
+.hy 0
+\fBblctl\fP [\fI\,OPTION\/\fP]... [\fI\,BRIGTHNESS\/\fP]
+.SH DESCRIPTION
+.hy 0
+\fBblctl\fP controls backlight settings using the /sys/class/backlight
+interface of the Linux kernel. It supports changing brightness in
+a configurable number of steps, as well as powering the backlight
+on and off on devices that support power control over the backlight
+interface.
+.SS Brightness Control
+The brightness setting is administered using the \fIBRIGHTNESS\fP argument,
+which may be one of:
+.TP
+\fBmin\fP
+Minimal brightness.
+.TP
+\fBmax\fP
+Maximal brightness.
+.TP
+\fBinc\fP
+Step increment.
+.TP
+\fBdec\fP
+Step decrement.
+.TP
+\fBs\fP\fIN\fP
+Step setting to step #\fIN\fP (range 0..\fICNT\fP-1).
+.TP
+\fIVALUE\fP
+Brightness value (range \fIMIN\fP..\fIMAX\fP).
+.PP
+Minimal and maximal values default to HW minimum/maximum and may be adjusted
+with the \fB-m\fP \fIMIN\fP and \fB-M\fP \fIMAX\fP options or in the
+configuration file. The values of \fIMIN\fP, \fIMAX\fP, and \fIBRIGHTNESS\fP may
+also be specified as floating-point values (0.0 to 1.0) or percentages (0%
+to 100%) for proportional setting from the corresponding range (e.g., \fB-M
+0.9\fP sets maximal brightness to 90% of HW maximum, \fB-m 0.1\fP sets minimal
+brightness to 10% of maximal brightness, and using \fB0.5\fP as \fIBRIGHTNESS\fP
+sets brightness to the middle of the range between \fIMIN\fP and \fIMAX\fP).
+.PP
+Step adjustment using \fBinc\fP/\fBdec\fP and \fBs\fP\fIN\fP requires the step
+count to be set with the \fB-s\fP option or in the configuration file. If the
+\fB-r\fP option is given, the step adjustment with \fBinc\fP/\fBdec\fP cycles
+through all available steps.
+.SS Power Control
+Power control is available only on devices where the backlight driver allows turning the backlight on and off by writing numeric values into the \fBbl_power\fP
+file under /sys/class/backlight/\fIIFC\fP. The Linux kernel uses the value
+of \fB0\fP for power-on and \fB4\fP for power-off; however, some drivers may
+use different values (e.g., \fB0\fP for power-on and \fB1\fP for power-off).
+The power-on and power-off values used by \fBblctl\fP may be adjusted using the
+\fB-O\fP and \fB-o\fP options or in the configuration file.
+
+Backlight power control is administered with the \fB-p\fP \fIPWR\fP option,
+where \fIPWR\fP may be one of:
+.TP
+\fBon\fP
+Turn the backlight on.
+.TP
+\fBoff\fP
+Turn the backlight off.
+.TP
+\fBtoggle\fP
+Toggle between on and off.
+.SH OPTIONS
+.hy 0
+.PP
+Options without arguments may be concatenated after a single hyphen.
+Space between an option and its argument may be omitted.
+.TP
+\fB-c\fP \fICFG\fP
+Use configuration file \fICFG\fP.
+.TP
+\fB\-h\fP
+Output usage information.
+.TP
+\fB-i\fP \fIIFC\fP
+Use the backlight interface /sys/class/backlight/\fIIFC\fP.
+.TP
+\fB-m\fP \fIMIN\fP
+Minimal brightness (range 0..\fIMAX\fP, default 0).
+.TP
+\fB-M\fP \fIMAX\fP
+Maximal brightness (range 0..HW maximum, default: HW maximum).
+.TP
+\fB-o\fP \fIOFF\fP
+Power-off value for bl_power (default: 4).
+.TP
+\fB-O\fP \fION\fP
+Power-on value for bl_power (default: 0).
+.TP
+\fB-p\fP \fIPWR\fP
+Power setting (range 0..4 or one of \fBon\fP/\fBoff\fP/\fBtoggle\fP).
+.TP
+\fB-r\fP
+Recurring brightness step adjustment.
+.TP
+\fB-s\fP \fICNT\fP
+Step count for step brightness setting.
+.TP
+\fB-v\fP
+Output verbose information.
+.SH CONFIGURATION FILE
+.hy 0
+.PP
+The configuration file consists of \fBoption\fP=\fIvalue\fP lines. Leading
+and trailing whitespaces and any text after the # symbol are ignored.
+Boolean values can be either \fBon\fP, \fByes\fP, or \fPtrue\fP for
+true (enabled) or \fBoff\fP, \fBno\fP, or \fBfalse\fP for false (disabled).
+Recognized configuration options are:
+.TP
+\fBiface\fP=\fIIFC\fP
+Backlight interface selection (equivalent to \fB-i\fP).
+.TP
+\fBmax\fP=\fIMAX\fP
+Maximal brightness value (equivalent to \fB-M\fP).
+.TP
+\fBmin\fP=\fIMIN\fP
+Minimal brightness value (equivalent to \fB-m\fP).
+.TP
+\fBpower-on\fP=\fION\fP
+On value for power control (equivalent to \fB-O\fP).
+.TP
+\fBpower-off\fP=\fIOFF\fP
+Off value for power control (equivalent to \fB-o\fP).
+.TP
+\fBrecur\fP=\fIboolean\fP
+Recurring step adjustment (equivalent to \fB-r\fP).
+.TP
+\fBsteps\fP=\fICNT\fP
+Step count for step brightness adjustment (equivalent to \fB-s\fP).
+.PP
+Configuration options are ignored if the corresponding command line options
+are used.
+.SH COPYRIGHT
+Copyright (c) 2025 Vic B <vic@4ever.vip>.
+.br
+License GPLv3: GNU GPL version 3 <https://gnu.org/licenses/gpl.html>.
+.br
+This is free software: you are free to change and redistribute it.
+.br
+There is \fBNO WARRANTY\fP, to the extent permitted by law.

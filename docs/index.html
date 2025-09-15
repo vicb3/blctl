@@ -1,0 +1,435 @@
+<!-- Creator     : groff version 1.22.4 -->
+<!-- CreationDate: Mon Sep 15 14:57:09 2025 -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+"http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta name="generator" content="groff -Thtml, see www.gnu.org">
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<meta name="Content-Style" content="text/css">
+<style type="text/css">
+       p       { margin-top: 0; margin-bottom: 0; vertical-align: top }
+       pre     { margin-top: 0; margin-bottom: 0; vertical-align: top }
+       table   { margin-top: 0; margin-bottom: 0; vertical-align: top }
+       h1      { text-align: center }
+</style>
+<title>BLCTL</title>
+
+</head>
+<body>
+
+<h1 align="center">BLCTL</h1>
+
+<a href="#NAME">NAME</a><br>
+<a href="#SYNOPSIS">SYNOPSIS</a><br>
+<a href="#DESCRIPTION">DESCRIPTION</a><br>
+<a href="#OPTIONS">OPTIONS</a><br>
+<a href="#CONFIGURATION FILE">CONFIGURATION FILE</a><br>
+<a href="#COPYRIGHT">COPYRIGHT</a><br>
+
+<hr>
+
+
+<h2>NAME
+<a name="NAME"></a>
+</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">blctl -
+backlight control utility</p>
+
+<h2>SYNOPSIS
+<a name="SYNOPSIS"></a>
+</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em"><b>blctl</b>
+[<i>OPTION</i>]... [<i>BRIGTHNESS</i>]</p>
+
+<h2>DESCRIPTION
+<a name="DESCRIPTION"></a>
+</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em"><b>blctl</b>
+controls backlight settings using the /sys/class/backlight
+interface of the Linux kernel. It supports changing
+brightness in a configurable number of steps, as well as
+powering the backlight on and off on devices that support
+power control over the backlight interface.</p>
+
+<p style="margin-left:11%; margin-top: 1em"><b>Brightness
+Control</b> <br>
+The brightness setting is administered using the
+<i>BRIGHTNESS</i> argument, which may be one of:</p>
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="7%">
+
+
+<p><b>min</b></p></td>
+<td width="4%"></td>
+<td width="63%">
+
+
+<p>Minimal brightness.</p></td>
+<td width="15%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="7%">
+
+
+<p><b>max</b></p></td>
+<td width="4%"></td>
+<td width="63%">
+
+
+<p>Maximal brightness.</p></td>
+<td width="15%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="7%">
+
+
+<p><b>inc</b></p></td>
+<td width="4%"></td>
+<td width="63%">
+
+
+<p>Step increment.</p></td>
+<td width="15%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="7%">
+
+
+<p><b>dec</b></p></td>
+<td width="4%"></td>
+<td width="63%">
+
+
+<p>Step decrement.</p></td>
+<td width="15%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="7%">
+
+
+<p><b>s</b><i>N</i></p></td>
+<td width="4%"></td>
+<td width="63%">
+
+
+<p>Step setting to step #<i>N</i> (range
+0..<i>CNT</i>-1).</p> </td>
+<td width="15%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="7%">
+
+
+<p><i>VALUE</i></p></td>
+<td width="4%"></td>
+<td width="63%">
+
+
+<p>Brightness value (range <i>MIN</i>..<i>MAX</i>).</p></td>
+<td width="15%">
+</td></tr>
+</table>
+
+<p style="margin-left:11%; margin-top: 1em">Minimal and
+maximal values default to HW minimum/maximum and may be
+adjusted with the <b>-m</b> <i>MIN</i> and <b>-M</b>
+<i>MAX</i> options or in the configuration file. The values
+of <i>MIN</i>, <i>MAX</i>, and <i>BRIGHTNESS</i> may also be
+specified as floating-point values (0.0 to 1.0) or
+percentages (0% to 100%) for proportional setting from the
+corresponding range (e.g., <b>-M 0.9</b> sets maximal
+brightness to 90% of HW maximum, <b>-m 0.1</b> sets minimal
+brightness to 10% of maximal brightness, and using
+<b>0.5</b> as <i>BRIGHTNESS</i> sets brightness to the
+middle of the range between <i>MIN</i> and <i>MAX</i>).</p>
+
+<p style="margin-left:11%; margin-top: 1em">Step adjustment
+using <b>inc</b>/<b>dec</b> and <b>s</b><i>N</i> requires
+the step count to be set with the <b>-s</b> option or in the
+configuration file. If the <b>-r</b> option is given, the
+step adjustment with <b>inc</b>/<b>dec</b> cycles through
+all available steps.</p>
+
+<p style="margin-left:11%; margin-top: 1em"><b>Power
+Control</b> <br>
+Power control is available only on devices where the
+backlight driver allows turning the backlight on and off by
+writing numeric values into the <b>bl_power</b> file under
+/sys/class/backlight/<i>IFC</i>. The Linux kernel uses the
+value of <b>0</b> for power-on and <b>4</b> for power-off;
+however, some drivers may use different values (e.g.,
+<b>0</b> for power-on and <b>1</b> for power-off). The
+power-on and power-off values used by <b>blctl</b> may be
+adjusted using the <b>-O</b> and <b>-o</b> options or in the
+configuration file.</p>
+
+<p style="margin-left:11%; margin-top: 1em">Backlight power
+control is administered with the <b>-p</b> <i>PWR</i>
+option, where <i>PWR</i> may be one of:</p>
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em"><b>on</b></p></td>
+<td width="2%"></td>
+<td width="40%">
+
+
+<p style="margin-top: 1em">Turn the backlight on.</p></td>
+<td width="38%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="9%">
+
+
+<p><b>off</b></p></td>
+<td width="2%"></td>
+<td width="40%">
+
+
+<p>Turn the backlight off.</p></td>
+<td width="38%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="9%">
+
+
+<p><b>toggle</b></p></td>
+<td width="2%"></td>
+<td width="40%">
+
+
+<p>Toggle between on and off.</p></td>
+<td width="38%">
+</td></tr>
+</table>
+
+<h2>OPTIONS
+<a name="OPTIONS"></a>
+</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">Options without
+arguments may be concatenated after a single hyphen. Space
+between an option and its argument may be omitted.</p>
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="9%">
+
+
+<p style="margin-top: 1em"><b>-c</b> <i>CFG</i></p></td>
+<td width="2%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em">Use configuration file
+<i>CFG</i>.</p> </td></tr>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="9%">
+
+
+<p><b>-h</b></p></td>
+<td width="2%"></td>
+<td width="78%">
+
+
+<p>Output usage information.</p></td></tr>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="9%">
+
+
+<p><b>-i</b> <i>IFC</i></p></td>
+<td width="2%"></td>
+<td width="78%">
+
+
+<p>Use the backlight interface
+/sys/class/backlight/<i>IFC</i>.</p> </td></tr>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="9%">
+
+
+<p><b>-m</b> <i>MIN</i></p></td>
+<td width="2%"></td>
+<td width="78%">
+
+
+<p>Minimal brightness (range 0..<i>MAX</i>, default 0).</p></td></tr>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="9%">
+
+
+<p><b>-M</b> <i>MAX</i></p></td>
+<td width="2%"></td>
+<td width="78%">
+
+
+<p>Maximal brightness (range 0..HW maximum, default: HW
+maximum).</p> </td></tr>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="9%">
+
+
+<p><b>-o</b> <i>OFF</i></p></td>
+<td width="2%"></td>
+<td width="78%">
+
+
+<p>Power-off value for bl_power (default: 4).</p></td></tr>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="9%">
+
+
+<p><b>-O</b> <i>ON</i></p></td>
+<td width="2%"></td>
+<td width="78%">
+
+
+<p>Power-on value for bl_power (default: 0).</p></td></tr>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="9%">
+
+
+<p><b>-p</b> <i>PWR</i></p></td>
+<td width="2%"></td>
+<td width="78%">
+
+
+<p>Power setting (range 0..4 or one of
+<b>on</b>/<b>off</b>/<b>toggle</b>).</p> </td></tr>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="9%">
+
+
+<p><b>-r</b></p></td>
+<td width="2%"></td>
+<td width="78%">
+
+
+<p>Recurring brightness step adjustment.</p></td></tr>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="9%">
+
+
+<p><b>-s</b> <i>CNT</i></p></td>
+<td width="2%"></td>
+<td width="78%">
+
+
+<p>Step count for step brightness setting.</p></td></tr>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="9%">
+
+
+<p><b>-v</b></p></td>
+<td width="2%"></td>
+<td width="78%">
+
+
+<p>Output verbose information.</p></td></tr>
+</table>
+
+<h2>CONFIGURATION FILE
+<a name="CONFIGURATION FILE"></a>
+</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">The
+configuration file consists of <b>option</b>=<i>value</i>
+lines. Leading and trailing whitespaces and any text after
+the # symbol are ignored. Boolean values can be either
+<b>on</b>, <b>yes</b>, or <b>true</b> for true (enabled) or
+<b>off</b>, <b>no</b>, or <b>false</b> for false (disabled).
+Recognized configuration options are: <b><br>
+iface</b>=<i>IFC</i></p>
+
+<p style="margin-left:22%;">Backlight interface selection
+(equivalent to <b>-i</b>).</p>
+
+<p style="margin-left:11%;"><b>max</b>=<i>MAX</i></p>
+
+<p style="margin-left:22%;">Maximal brightness value
+(equivalent to <b>-M</b>).</p>
+
+<p style="margin-left:11%;"><b>min</b>=<i>MIN</i></p>
+
+<p style="margin-left:22%;">Minimal brightness value
+(equivalent to <b>-m</b>).</p>
+
+<p style="margin-left:11%;"><b>power-on</b>=<i>ON</i></p>
+
+<p style="margin-left:22%;">On value for power control
+(equivalent to <b>-O</b>).</p>
+
+
+<p style="margin-left:11%;"><b>power-off</b>=<i>OFF</i></p>
+
+<p style="margin-left:22%;">Off value for power control
+(equivalent to <b>-o</b>).</p>
+
+
+<p style="margin-left:11%;"><b>recur</b>=<i>boolean</i></p>
+
+<p style="margin-left:22%;">Recurring step adjustment
+(equivalent to <b>-r</b>).</p>
+
+<p style="margin-left:11%;"><b>steps</b>=<i>CNT</i></p>
+
+<p style="margin-left:22%;">Step count for step brightness
+adjustment (equivalent to <b>-s</b>).</p>
+
+<p style="margin-left:11%; margin-top: 1em">Configuration
+options are ignored if the corresponding command line
+options are used.</p>
+
+<h2>COPYRIGHT
+<a name="COPYRIGHT"></a>
+</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">Copyright (c)
+2025 Vic B &lt;vic@4ever.vip&gt;. <br>
+License GPLv3: GNU GPL version 3
+&lt;https://gnu.org/licenses/gpl.html&gt;. <br>
+This is free software: you are free to change and
+redistribute it. <br>
+There is <b>NO WARRANTY</b>, to the extent permitted by
+law.</p>
+<hr>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# permissions (not required for acpid but useful for user key bindings)
+ACTION=="add", SUBSYSTEM=="backlight", RUN+="/bin/chgrp video /sys/class/backlight/%k/brightness /sys/class/backlight/%k/bl_power", RUN+="/bin/chmod 664 /sys/class/backlight/%k/brightness /sys/class/backlight/%k/bl_power"
+
+# boot time setting
+ACTION=="add", SUBSYSTEM=="backlight", RUN+="/usr/bin/blctl -c /etc/blctl.conf s1"

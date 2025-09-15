@@ -1,0 +1,18 @@
+Source: blctl
+Section: utils
+Priority: optional
+Maintainer: Vic B <vic@4ever.vip>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.5.1
+Homepage: https://github.com/vicb3/blctl
+Rules-Requires-Root: no
+
+Package: blctl
+Architecture: any
+Multi-Arch: foreign
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: backlight control utility
+ blctl controls backlight settings using the /sys/class/backlight interface of
+ the Linux kernel. It supports changing brightness in a configurable number of
+ steps, as well as powering the backlight on and off on devices that support
+ power control over the backlight interface.
